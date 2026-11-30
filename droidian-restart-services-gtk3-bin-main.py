@@ -170,6 +170,20 @@ class RestartServicesWindow(Gtk.Window):
         exit_button.connect("clicked", Gtk.main_quit)
         box_misc.pack_start(exit_button, True, True, 0)
 
+    def show_message_dialog(self, title, message, msg_type):
+        dialog = Gtk.MessageDialog(
+            parent=self,
+            flags=Gtk.DialogFlags.MODAL,
+            message_type=msg_type,
+            buttons=Gtk.ButtonsType.OK,
+            text=message
+        )
+        dialog.set_title(title)
+        dialog.run()
+        dialog.destroy()
+        # Returning False tells GLib to remove this from the idle loop
+        return False
+
     def on_restart_clicked(self, widget, service_name, user_service):
         command = f"pkexec systemctl restart {service_name}"
         if user_service:
@@ -179,35 +193,29 @@ class RestartServicesWindow(Gtk.Window):
             message = f"Service '{service_name}' restarted successfully."
             print(message)
             # Show success dialog
-            dialog = Gtk.MessageDialog(
-                parent=self,
-                flags=Gtk.DialogFlags.MODAL,
-                message_type=Gtk.MessageType.INFO,
-                buttons=Gtk.ButtonsType.OK,
-                text=message
-            )
-            dialog.set_title("Success")
-            dialog.run()
-            dialog.destroy()
+            GLib.idle_add(self.show_message_dialog, "Success", message, Gtk.MessageType.INFO)
         except subprocess.CalledProcessError as e:
             error_message = f"Error restarting service '{service_name}': {e.stderr.decode()}"
             print(error_message)
             # Show error dialog
-            dialog = Gtk.MessageDialog(
-                parent=self,
-                flags=Gtk.DialogFlags.MODAL,
-                message_type=Gtk.MessageType.ERROR,
-                buttons=Gtk.ButtonsType.OK,
-                text=error_message
-            )
-            dialog.set_title("Error")
-            dialog.run()
-            dialog.destroy()
+            GLib.idle_add(self.show_message_dialog, "Error", error_message, Gtk.MessageType.ERROR)
+
+    def run_restart_logic(self, service_name, user_service):
+        command = f"pkexec systemctl restart {service_name}"
+        if user_service:
+            command = f"systemctl --user restart {service_name}"
+        try:
+            subprocess.run(command, shell=True, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            # Use GLib.idle_add to ensure the UI dialog appears on the main thread
+            GLib.idle_add(self.show_message_dialog, "Success", f"Service '{service_name}' restarted.", Gtk.MessageType.INFO)
+        except subprocess.CalledProcessError as e:
+            err = f"Error: {e.stderr.decode()}"
+            GLib.idle_add(self.show_message_dialog, "Error", err, Gtk.MessageType.ERROR)
 
     def restart_services(self, service1, service2, user_service):
-        self.on_restart_clicked(None, service1, user_service)
+        self.run_restart_logic(service1, user_service)
         time.sleep(10)  # Espera 10 segons / Wait 10 seconds
-        self.on_restart_clicked(None, service2, user_service)
+        self.run_restart_logic(service2, user_service)
 
     def on_about_clicked(self, widget):
         about_dialog = AboutDialog(self)
