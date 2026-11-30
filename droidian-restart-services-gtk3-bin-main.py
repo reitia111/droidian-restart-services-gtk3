@@ -25,7 +25,7 @@ class AboutDialog(Gtk.Dialog):
         box.add(vbox)
         #
         ## Add a logo
-        image_path = "/usr/share/icons/Adwaita/symbolic/apps/droidian-restart-services-gtk3_48x48.png"  # Assegura't que tens un logo en aquest path
+        image_path = "/usr/share/icons/Adwaita/symbolic/apps/droidian-restart-services-gtk3_48x48.png"  # Assegura't que tens un logo en aquest path / Ensure that you have a logo at this path.
         if os.path.exists(image_path):
            pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(image_path, 100, 100, True)
            logo = Gtk.Image.new_from_pixbuf(pixbuf)
@@ -66,13 +66,16 @@ class AboutDialog(Gtk.Dialog):
                     key, _, value = line.partition(": ")
                     if key and value:
                         # Escapar els caràcters especials en el valor abans d'afegir al markup
+                        # Escape special characters in the value before adding it to the markup
                         escaped_value = GLib.markup_escape_text(value)
                         formatted_text += f"<b>{key}:</b> {escaped_value}\n"
                     else:
                         # Afegir el text sense formatar si no compleix el format clau: valor
+                        # Add the text without formatting if it does not follow the key: value format.
                         formatted_text += line + "\n"
         #
         # Configurar el text amb Pango markup
+        # Configure the text using Pango markup
         label_about_info.set_markup(formatted_text)
         #
         self.show_all()
