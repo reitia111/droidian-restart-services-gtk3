@@ -49,7 +49,7 @@ class AboutDialog(Gtk.Dialog):
         ## Create label for about info
         label_about_info = Gtk.Label()
         label_about_info.set_line_wrap(True)
-        label_about_info.set_justify(Gtk.Justification.LEFT)
+        label_about_info.set_justify(Gtk.Justification.CENTER)
         label_about_info.set_selectable(True)
         self.get_content_area().add(label_about_info)
         #
@@ -97,7 +97,9 @@ class RestartServicesWindow(Gtk.Window):
         box_info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_info.set_size_request(-1, 450) ## In pixels
         main_vbox.pack_start(box_info, False, False, 0)
-        box_info_label = Gtk.Label(label="Information:\n\nRestart the service that you want!")
+        box_info_label = Gtk.Label()
+        box_info_label.set_markup("Information:\n\nRestart the service that you want!")
+        box_info_label.set_justify(Gtk.Justification.CENTER)
         box_info.pack_start(box_info_label, True, True, 0)
         ## Box4 misc remaining
         box_misc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
