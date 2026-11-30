@@ -176,14 +176,37 @@ class RestartServicesWindow(Gtk.Window):
             command = f"systemctl --user restart {service_name}"
         try:
             result = subprocess.run(command, shell=True, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            print(f"Service '{service_name}' restarted successfully.")
+            message = f"Service '{service_name}' restarted successfully."
+            print(message)
+            # Show success dialog
+            dialog = Gtk.MessageDialog(
+                parent=self,
+                flags=Gtk.DialogFlags.MODAL,
+                message_type=Gtk.MessageType.INFO,
+                buttons=Gtk.ButtonsType.OK,
+                text=message
+            )
+            dialog.set_title("Success")
+            dialog.run()
+            dialog.destroy()
         except subprocess.CalledProcessError as e:
-            print(f"Error restarting service '{service_name}': {e.stderr.decode()}")
-
+            error_message = f"Error restarting service '{service_name}': {e.stderr.decode()}"
+            print(error_message)
+            # Show error dialog
+            dialog = Gtk.MessageDialog(
+                parent=self,
+                flags=Gtk.DialogFlags.MODAL,
+                message_type=Gtk.MessageType.ERROR,
+                buttons=Gtk.ButtonsType.OK,
+                text=error_message
+            )
+            dialog.set_title("Error")
+            dialog.run()
+            dialog.destroy()
 
     def restart_services(self, service1, service2, user_service):
         self.on_restart_clicked(None, service1, user_service)
-        time.sleep(10)  # Espera 10 segons
+        time.sleep(10)  # Espera 10 segons / Wait 10 seconds
         self.on_restart_clicked(None, service2, user_service)
 
     def on_about_clicked(self, widget):
