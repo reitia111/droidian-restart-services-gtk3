@@ -153,7 +153,7 @@ class RestartServicesWindow(Gtk.Window):
         label_vpn_services = Gtk.Label(label="VPN services")
         box_services.pack_start(label_vpn_services, True, True, 10)
         ## ProtonVPN
-        button_protonvpn = Gtk.Button(label="Restart ProtonVPN Service")
+        button_protonvpn = Gtk.Button(label="Restart ProtonVPN User Service")
         button_protonvpn.connect("clicked", self.on_restart_clicked, "protonvpn-phosh-monitor", True)
         box_services.pack_start(button_protonvpn, True, True, 0)
         # Section Other services
@@ -166,11 +166,11 @@ class RestartServicesWindow(Gtk.Window):
         button_bluetooth.connect("clicked", self.on_restart_clicked, "bluetooth", False)
         box_services.pack_start(button_bluetooth, True, True, 0)
         ## Pulseaudio
-        button_pulseaudio = Gtk.Button(label="Restart Pulseaudio Service")
+        button_pulseaudio = Gtk.Button(label="Restart Pulseaudio User Service")
         button_pulseaudio.connect("clicked", self.on_restart_clicked, "pulseaudio", True)
         box_services.pack_start(button_pulseaudio, True, True, 0)    
         ## Foot server
-        button_foot = Gtk.Button(label="Restart Foot Server Service")
+        button_foot = Gtk.Button(label="Restart Foot Server User Service")
         button_foot.connect("clicked", self.on_restart_clicked, "foot-server", True)
         box_services.pack_start(button_foot, True, True, 0)    
         #
