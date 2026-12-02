@@ -1,4 +1,4 @@
-droidian-restart-services-gtk3 (0.0.3) testing; urgency=medium
+droidian-restart-services-gtk3 (0.0.4) testing; urgency=medium
 
   [reitia111]
   * (6662aa5) Add sshd
