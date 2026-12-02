@@ -1,6 +1,11 @@
 droidian-restart-services-gtk3 (0.0.3) testing; urgency=medium
 
   [reitia111]
+  * (6662aa5) Add sshd
+  * (2147629) Add option to reboot MM modem and restart foot-server
+  * (32de5a4) Clean up a bit
+  * (ced415b) Add methods show_message_dialog and run_restart_logic and modify how the message dialog is shown to avoid thread safety issues when restarting multiple services
+  * (4a78028) Add message dialog to report success or failure, one missed comment translation
   * (7ee1904) Import GdkPixbuf for image handling in GTK3
   * (b2636bd) Added icon in About dialog
   * (11faa06) Fix typo in NetworkManager and add Pulseaudio button
