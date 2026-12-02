@@ -133,6 +133,10 @@ class RestartServicesWindow(Gtk.Window):
         button_NM = Gtk.Button(label="Restart NetworkManager Service")
         button_NM.connect("clicked", self.on_restart_clicked, "NetworkManager", False)
         box_services.pack_start(button_NM, True, True, 0)
+        ## sshd
+        button_sshd = Gtk.Button(label="Restart sshd Service")
+        button_sshd.connect("clicked", self.on_restart_clicked, "sshd", False)
+        box_services.pack_start(button_sshd, True, True, 0)
         # Section Multiple net dev services
         separator = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
         box_services.pack_start(separator, False, True, 10)
