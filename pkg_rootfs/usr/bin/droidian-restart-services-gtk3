@@ -104,12 +104,23 @@ class RestartServicesWindow(Gtk.Window):
         box_misc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         main_vbox.pack_start(box_misc, True, True, 0)
         #
+        ## Place a logo at the top of the window
+        image_path = "/usr/share/icons/Adwaita/symbolic/apps/droidian-restart-services-gtk3_48x48.png"  # Assegura't que tens un logo en aquest path / Ensure that you have a logo at this path.
+        if os.path.exists(image_path):
+            pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(image_path, 40, 40, True)
+            logo = Gtk.Image.new_from_pixbuf(pixbuf)
+            box_top.pack_start(logo, False, False, 10)
+        #
         ## Create restart services buttons
         # Section Network services
         separator = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
         box_services.pack_start(separator, False, True, 10)
         label_net_dev_services = Gtk.Label(label="Network device services")
         box_services.pack_start(label_net_dev_services, True, True, 5)
+        ## modem
+        button_modem = Gtk.Button(label="Reboot Modem")
+        button_modem.connect("clicked", self.reboot_modem)
+        box_services.pack_start(button_modem, True, True, 0)
         ## ofono
         button_ofono = Gtk.Button(label="Restart ofono Service")
         button_ofono.connect("clicked", self.on_restart_clicked, "ofono", False)
@@ -154,6 +165,10 @@ class RestartServicesWindow(Gtk.Window):
         button_pulseaudio = Gtk.Button(label="Restart Pulseaudio Service")
         button_pulseaudio.connect("clicked", self.on_restart_clicked, "pulseaudio", True)
         box_services.pack_start(button_pulseaudio, True, True, 0)    
+        ## Foot server
+        button_foot = Gtk.Button(label="Restart Foot Server Service")
+        button_foot.connect("clicked", self.on_restart_clicked, "foot-server", True)
+        box_services.pack_start(button_foot, True, True, 0)    
         #
         ## Create misc buttons
         ## About
@@ -184,7 +199,7 @@ class RestartServicesWindow(Gtk.Window):
         if user_service:
             command = f"systemctl --user restart {service_name}"
         try:
-            result = subprocess.run(command, shell=True, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            subprocess.run(command, shell=True, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             message = f"Service '{service_name}' restarted successfully."
             print(message)
             # Show success dialog
@@ -199,6 +214,20 @@ class RestartServicesWindow(Gtk.Window):
         self.on_restart_clicked(service1, user_service)
         time.sleep(10)  # Espera 10 segons / Wait 10 seconds
         self.on_restart_clicked(service2, user_service)
+
+    def reboot_modem(self, widget):
+        command = "pkexec sudo mmcli -m any -r"
+        try:
+            subprocess.run(command, shell=True, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            message = "Modem rebooted successfully."
+            print(message)
+            # Show success dialog
+            GLib.idle_add(self.show_message_dialog, "Success", message, Gtk.MessageType.INFO)
+        except subprocess.CalledProcessError as e:
+            error_message = f"Error rebooting modem: {e.stderr.decode()}"
+            print(error_message)
+            # Show error dialog
+            GLib.idle_add(self.show_message_dialog, "Error", error_message, Gtk.MessageType.ERROR)
 
     def on_about_clicked(self, widget):
         about_dialog = AboutDialog(self)
