@@ -6,3 +6,4 @@ debian/droidian-restart-services-gtk3/
 debian/droidian-restart-services-gtk3.substvars
 debian/files
 
+.vscode/
