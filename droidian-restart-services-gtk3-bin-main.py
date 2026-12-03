@@ -80,6 +80,7 @@ class RestartServicesWindow(Gtk.Window):
     def __init__(self):
         Gtk.Window.__init__(self, title="Restart Systemd Services GTK3")
         self.set_default_size(800, 600)
+        self.set_resizable(True)
         #
         ## Create the main vbox
         main_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -88,13 +89,13 @@ class RestartServicesWindow(Gtk.Window):
         box_top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box_top.set_size_request(-1, 60) ## In pixels
         main_vbox.pack_start(box_top, False, False, 0)
-        ## Box2 services 20%
+        ## Box2 services 60%
         box_services = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        box_services.set_size_request(-1, 120)  ## In pixels
+        box_services.set_size_request(-1, 360)  ## In pixels
         main_vbox.pack_start(box_services, False, False, 0)
-        ## Box3 info 80%
+        ## Box3 info 30%
         box_info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        box_info.set_size_request(-1, 450) ## In pixels
+        box_info.set_size_request(-1, 180) ## In pixels
         main_vbox.pack_start(box_info, False, False, 0)
         box_info_label = Gtk.Label()
         box_info_label.set_markup("Information:\n\nRestart the service that you want!")
