@@ -148,15 +148,15 @@ class RestartServicesWindow(Gtk.Window):
         button_ofono_MM.connect("clicked", lambda w: threading.Thread(target=self.restart_services, args=("ofono", "ModemManager", False)).start())
         box_services.pack_start(button_ofono_MM, True, True, 0)
 
-        # Section VPN services
+        # Section daemons
         separator = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
         box_services.pack_start(separator, False, True, 10)
-        label_vpn_services = Gtk.Label(label="VPN services")
-        box_services.pack_start(label_vpn_services, True, True, 10)
-        ## ProtonVPN
-        button_protonvpn = Gtk.Button(label="Restart ProtonVPN User Service")
-        button_protonvpn.connect("clicked", self.on_restart_clicked, "protonvpn-phosh-monitor", True)
-        box_services.pack_start(button_protonvpn, True, True, 0)
+        label_daemons = Gtk.Label(label="Daemons")
+        box_services.pack_start(label_daemons, True, True, 10)
+        ## Reload daemons
+        button_reload_daemons = Gtk.Button(label="Reload System Daemons")
+        button_reload_daemons.connect("clicked", self.reload_daemons)
+        box_services.pack_start(button_reload_daemons, True, True, 0)
         # Section Other services
         separator = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
         box_services.pack_start(separator, False, True, 5)
@@ -221,7 +221,7 @@ class RestartServicesWindow(Gtk.Window):
         self.on_restart_clicked(service2, user_service)
 
     def reboot_modem(self, widget):
-        command = "pkexec sudo mmcli -m any -r"
+        command = "pkexec mmcli -m any -r"
         try:
             subprocess.run(command, shell=True, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             message = "Modem rebooted successfully."
@@ -230,6 +230,20 @@ class RestartServicesWindow(Gtk.Window):
             GLib.idle_add(self.show_message_dialog, "Success", message, Gtk.MessageType.INFO)
         except subprocess.CalledProcessError as e:
             error_message = f"Error rebooting modem: {e.stderr.decode()}"
+            print(error_message)
+            # Show error dialog
+            GLib.idle_add(self.show_message_dialog, "Error", error_message, Gtk.MessageType.ERROR)
+
+    def reload_daemons(self, widget):
+        command = "pkexec systemctl daemon-reload"
+        try:
+            subprocess.run(command, shell=True, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            message = "Daemons reloaded successfully."
+            print(message)
+            # Show success dialog
+            GLib.idle_add(self.show_message_dialog, "Success", message, Gtk.MessageType.INFO)
+        except subprocess.CalledProcessError as e:
+            error_message = f"Error reloading daemons: {e.stderr.decode()}"
             print(error_message)
             # Show error dialog
             GLib.idle_add(self.show_message_dialog, "Error", error_message, Gtk.MessageType.ERROR)
