@@ -153,9 +153,13 @@ class RestartServicesWindow(Gtk.Window):
         box_services.pack_start(separator, False, True, 10)
         label_daemons = Gtk.Label(label="Daemons")
         box_services.pack_start(label_daemons, True, True, 10)
-        ## Reload daemons
+        ## Reload user daemons
+        button_reload_user_daemons = Gtk.Button(label="Reload User Daemons")
+        button_reload_user_daemons.connect("clicked", self.reload_daemons, True)
+        box_services.pack_start(button_reload_user_daemons, True, True, 0)
+        ## Reload system daemons
         button_reload_daemons = Gtk.Button(label="Reload System Daemons")
-        button_reload_daemons.connect("clicked", self.reload_daemons)
+        button_reload_daemons.connect("clicked", self.reload_daemons, False)
         box_services.pack_start(button_reload_daemons, True, True, 0)
         # Section Other services
         separator = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
@@ -234,8 +238,10 @@ class RestartServicesWindow(Gtk.Window):
             # Show error dialog
             GLib.idle_add(self.show_message_dialog, "Error", error_message, Gtk.MessageType.ERROR)
 
-    def reload_daemons(self, widget):
+    def reload_daemons(self, widget, user_daemons):
         command = "pkexec systemctl daemon-reload"
+        if user_daemons:
+            command = "systemctl --user daemon-reload"
         try:
             subprocess.run(command, shell=True, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             message = "Daemons reloaded successfully."
