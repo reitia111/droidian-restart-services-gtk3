@@ -91,11 +91,11 @@ class RestartServicesWindow(Gtk.Window):
         main_vbox.pack_start(box_top, False, False, 0)
         ## Box2 services 60%
         box_services = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        box_services.set_size_request(-1, 360)  ## In pixels
+        box_services.set_size_request(-1, 480)  ## In pixels
         main_vbox.pack_start(box_services, False, False, 0)
         ## Box3 info 30%
         box_info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        box_info.set_size_request(-1, 180) ## In pixels
+        box_info.set_size_request(-1, 120) ## In pixels
         main_vbox.pack_start(box_info, False, False, 0)
         box_info_label = Gtk.Label()
         box_info_label.set_markup("Information:\n\nRestart the service that you want!")
@@ -173,11 +173,15 @@ class RestartServicesWindow(Gtk.Window):
         ## Pulseaudio
         button_pulseaudio = Gtk.Button(label="Restart Pulseaudio User Service")
         button_pulseaudio.connect("clicked", self.on_restart_clicked, "pulseaudio", True)
-        box_services.pack_start(button_pulseaudio, True, True, 0)    
+        box_services.pack_start(button_pulseaudio, True, True, 0)
         ## Foot server
         button_foot = Gtk.Button(label="Restart Foot Server User Service")
         button_foot.connect("clicked", self.on_restart_clicked, "foot-server", True)
-        box_services.pack_start(button_foot, True, True, 0)    
+        box_services.pack_start(button_foot, True, True, 0)
+        ## Geoclue
+        button_geoclue = Gtk.Button(label="Restart Geoclue Service")
+        button_geoclue.connect("clicked", self.on_restart_clicked, "geoclue", False)
+        box_services.pack_start(button_geoclue, True, True, 0)
         #
         ## Create misc buttons
         ## About
