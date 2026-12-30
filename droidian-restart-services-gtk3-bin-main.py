@@ -103,7 +103,7 @@ class RestartServicesWindow(Gtk.Window):
         box_info.pack_start(box_info_label, True, True, 0)
         ## Box4 misc remaining
         box_misc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        main_vbox.pack_start(box_misc, True, True, 0)
+        main_vbox.pack_start(box_misc, False, False, 0)
         #
         ## Place a logo at the top of the window
         image_path = "/usr/share/icons/Adwaita/symbolic/apps/droidian-restart-services-gtk3_48x48.png"  # Assegura't que tens un logo en aquest path / Ensure that you have a logo at this path.
